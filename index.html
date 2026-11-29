@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junior Emam AI</title>
+<style>
+body {
+  margin: 0;
+  background: #080d18;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px 15px;
+}
+h1 { color: #38d9ff; margin-top: 35px; }
+.orb {
+  width: 145px;
+  height: 145px;
+  margin: 45px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, #38d9ff, #1550a0, #080d18);
+  box-shadow: 0 0 35px #168bff;
+}
+input {
+  width: 90%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #38d9ff;
+  background: #172235;
+  color: white;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+button {
+  padding: 13px 22px;
+  margin: 10px 5px;
+  border: 0;
+  border-radius: 10px;
+  background: #159bd0;
+  color: white;
+  font-size: 16px;
+}
+#reply { margin-top: 25px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<h1>JUNIOR EMAM AI</h1>
+<p>আপনার ব্যক্তিগত AI সহকারী</p>
+<div class="orb"></div>
+
+<input id="message" placeholder="এখানে লিখে বলুন...">
+<br>
+<button onclick="sendMessage()">পাঠান</button>
+<button onclick="listen()">🎤 কথা বলুন</button>
+
+<div id="reply">আমি আপনার নির্দেশের অপেক্ষায় আছি।</div>
+
+<script>
+function speak(text) {
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "bn-BD";
+  speechSynthesis.speak(speech);
+}
+
+function sendMessage() {
+  const message = document.getElementById("message").value.trim();
+  if (!message) return;
+
+  let answer = "আপনার কথা শুনেছি। আমি জুনিয়র ইমাম।";
+
+  if (message.includes("হ্যালো") || message.includes("হাই")) {
+    answer = "হ্যালো! আমি জুনিয়র ইমাম। আপনাকে কীভাবে সাহায্য করতে পারি?";
+  } else if (message.includes("তোমার নাম")) {
+    answer = "আমার নাম জুনিয়র ইমাম AI।";
+  } else if (message.includes("সময়")) {
+    answer = "বর্তমান সময় " + new Date().toLocaleTimeString("bn-BD");
+  }
+
+  document.getElementById("reply").innerText = answer;
+  speak(answer);
+  document.getElementById("message").value = "";
+}
+
+function listen() {
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recognition) {
+    alert("এই ব্রাউজারে ভয়েস সুবিধা পাওয়া যাচ্ছে না।");
+    return;
+  }
+
+  const recognition = new Recognition();
+  recognition.lang = "bn-BD";
+  recognition.onresult = function(event) {
+    document.getElementById("message").value =
+      event.results[0][0].transcript;
+    sendMessage();
+  };
+  recognition.start();
+}
+</script>
+</body>
+  </html>
+  
